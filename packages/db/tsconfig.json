@@ -1,0 +1,9 @@
+{
+  "extends": "@cookbook/tsconfig/node.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler"
+  },
+  "include": ["src", "drizzle.config.ts"]
+}

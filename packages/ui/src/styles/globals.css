@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+/* Scan the design-system source for utility classes when this file is the entry. */
+@source '../components';
+
+/* Dark mode driven by a `.dark` class on an ancestor. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * CookBook design tokens.
+ * Warm, appetite-friendly palette. Values are HSL channels so utilities can
+ * compose alpha (e.g. bg-primary/90) via color-mix at use-site.
+ */
+:root {
+  --background: 35 40% 98%;
+  --foreground: 20 14% 16%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 20 14% 16%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 14% 16%;
+
+  /* terracotta */
+  --primary: 18 78% 52%;
+  --primary-foreground: 40 60% 98%;
+
+  /* warm amber */
+  --secondary: 40 55% 92%;
+  --secondary-foreground: 24 30% 22%;
+
+  --muted: 35 25% 94%;
+  --muted-foreground: 24 8% 46%;
+
+  /* herb green */
+  --accent: 122 22% 45%;
+  --accent-foreground: 40 60% 98%;
+
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 40 60% 98%;
+
+  --success: 142 55% 40%;
+  --success-foreground: 40 60% 98%;
+
+  --border: 30 20% 88%;
+  --input: 30 20% 88%;
+  --ring: 18 78% 52%;
+
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: 24 12% 10%;
+  --foreground: 40 30% 94%;
+
+  --card: 24 12% 13%;
+  --card-foreground: 40 30% 94%;
+
+  --popover: 24 12% 13%;
+  --popover-foreground: 40 30% 94%;
+
+  --primary: 18 80% 56%;
+  --primary-foreground: 24 20% 10%;
+
+  --secondary: 28 14% 22%;
+  --secondary-foreground: 40 30% 94%;
+
+  --muted: 26 10% 20%;
+  --muted-foreground: 30 10% 65%;
+
+  --accent: 122 25% 52%;
+  --accent-foreground: 24 20% 10%;
+
+  --destructive: 0 62% 52%;
+  --destructive-foreground: 40 30% 94%;
+
+  --success: 142 45% 48%;
+  --success-foreground: 24 20% 10%;
+
+  --border: 28 10% 26%;
+  --input: 28 10% 26%;
+  --ring: 18 80% 56%;
+}
+
+/* Map the CSS-variable tokens into Tailwind's theme so utilities are generated. */
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), Georgia, serif;
+
+  --animate-fade-in: fade-in 0.2s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
+  }
+}
