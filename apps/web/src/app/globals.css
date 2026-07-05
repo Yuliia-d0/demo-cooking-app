@@ -1,0 +1,9 @@
+/*
+ * The design-system stylesheet pulls in Tailwind v4, the CookBook tokens, and
+ * @source-scans the UI components. Tailwind v4 auto-detects this app's own
+ * source files, so no extra config is needed here.
+ */
+@import '@cookbook/ui/styles.css';
+
+/* Ensure the app's own source is scanned for classes. */
+@source '../';

@@ -1,0 +1,80 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cookbook
+      POSTGRES_PASSWORD: cookbook
+      POSTGRES_DB: cookbook
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U cookbook']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # One-shot: apply migrations and seed sample data, then exit.
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    command: sh -c "pnpm --filter @cookbook/db db:migrate && pnpm --filter @cookbook/db db:seed"
+    environment:
+      DATABASE_URL: postgresql://cookbook:cookbook@postgres:5432/cookbook
+      UPLOAD_DIR: /uploads
+    volumes:
+      - uploads:/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      API_PORT: 4000
+      DATABASE_URL: postgresql://cookbook:cookbook@postgres:5432/cookbook
+      AUTH_SECRET: ${AUTH_SECRET:-change-me-shared-secret-32-bytes-minimum}
+      AI_PROVIDER: ${AI_PROVIDER:-claude}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      UPLOAD_DIR: /uploads
+      API_URL: http://localhost:4000
+      AUTH_URL: http://localhost:3000
+    ports:
+      - '4000:4000'
+    volumes:
+      - uploads:/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      # Server-side calls reach the API over the compose network…
+      API_URL: http://api:4000
+      # …while the browser reaches it via the published port.
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+      DATABASE_URL: postgresql://cookbook:cookbook@postgres:5432/cookbook
+      AUTH_SECRET: ${AUTH_SECRET:-change-me-shared-secret-32-bytes-minimum}
+      AUTH_URL: http://localhost:3000
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    ports:
+      - '3000:3000'
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  uploads:
