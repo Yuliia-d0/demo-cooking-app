@@ -95,3 +95,13 @@ export interface PaginatedRecipes {
   items: RecipeDto[];
   nextCursor: string | null;
 }
+
+/** Merge a guest (anonymous) account's data into the authenticated user. */
+export interface ClaimRequest {
+  /** The signed anonymous identity token from the guest's device cookie. */
+  anonToken: string;
+}
+
+export interface ClaimResult {
+  claimed: boolean;
+}

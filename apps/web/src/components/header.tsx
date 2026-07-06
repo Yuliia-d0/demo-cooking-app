@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { BookMarked, ChefHat, Sparkles } from 'lucide-react';
-import { Avatar, AvatarFallback, AvatarImage, Button } from '@cookbook/ui';
+import { Avatar, AvatarFallback, AvatarImage, Badge, Button } from '@cookbook/ui';
 import { auth, signIn, signOut } from '@/auth';
+import { getAnonActorId } from '@/lib/actor';
 import { ThemeToggle } from './theme-toggle';
 
 export async function Header() {
   const session = await auth();
   const user = session?.user;
+  const guestId = user ? null : await getAnonActorId();
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
@@ -49,16 +51,23 @@ export async function Header() {
               </form>
             </div>
           ) : (
-            <form
-              action={async () => {
-                'use server';
-                await signIn('google', { redirectTo: '/' });
-              }}
-            >
-              <Button size="sm" type="submit">
-                Sign in with Google
-              </Button>
-            </form>
+            <div className="flex items-center gap-2">
+              {guestId ? (
+                <Badge variant="secondary" title="Your recipes are saved on this device. Sign in to keep them.">
+                  Guest
+                </Badge>
+              ) : null}
+              <form
+                action={async () => {
+                  'use server';
+                  await signIn('google', { redirectTo: '/' });
+                }}
+              >
+                <Button size="sm" type="submit">
+                  {guestId ? 'Save & sign in' : 'Sign in with Google'}
+                </Button>
+              </form>
+            </div>
           )}
         </div>
       </div>

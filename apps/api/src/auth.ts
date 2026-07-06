@@ -59,6 +59,20 @@ export function currentUser(request: Request): AuthUser {
 }
 
 /**
+ * Verify a long-lived anonymous *identity* token (audience "cookbook-anon"),
+ * minted by the web app and stored in the guest's device cookie. Returns the
+ * anonymous user id. Used by the account-claim flow.
+ */
+export async function verifyAnonToken(token: string): Promise<string> {
+  const { payload } = await jwtVerify(token, secret, {
+    issuer: 'cookbook-web',
+    audience: 'cookbook-anon',
+  });
+  if (!payload.sub) throw Unauthorized('Invalid guest token');
+  return payload.sub;
+}
+
+/**
  * Best-effort principal for public-but-personalizable endpoints (e.g. the feed).
  * Returns the user id when a valid Bearer token is present, otherwise null.
  */
