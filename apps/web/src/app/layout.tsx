@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
+import { getLocale, getMessages } from 'next-intl/server';
 import { Toaster } from '@cookbook/ui';
 import { auth } from '@/auth';
 import './globals.css';
@@ -22,16 +24,18 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const session = await auth();
+  const [session, locale, messages] = await Promise.all([auth(), getLocale(), getMessages()]);
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
         <ThemeScript />
-        <Header />
-        <main className="mx-auto w-full max-w-5xl px-4 pb-24 pt-6">{children}</main>
-        <Toaster />
-        <ServiceWorker />
-        {session?.user?.id ? <ClaimOnLogin /> : null}
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <Header />
+          <main className="mx-auto w-full max-w-5xl px-4 pb-24 pt-6">{children}</main>
+          <Toaster />
+          <ServiceWorker />
+          {session?.user?.id ? <ClaimOnLogin /> : null}
+        </NextIntlClientProvider>
       </body>
     </html>
   );

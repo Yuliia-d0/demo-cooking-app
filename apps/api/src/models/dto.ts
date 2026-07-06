@@ -81,6 +81,8 @@ export interface GenerateRecipeRequest {
   cuisine?: string;
   dietary?: string[];
   excludeIngredients?: string[];
+  /** BCP-47 locale (e.g. "uk"). The recipe text is written in this language. */
+  locale?: string;
 }
 
 /** Body for booking (persisting) a generated recipe into the user's cookbook. */

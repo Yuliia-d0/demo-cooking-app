@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { BookMarked, ChefHat, Sparkles } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import { Avatar, AvatarFallback, AvatarImage, Badge, Button } from '@cookbook/ui';
 import { auth, signIn, signOut } from '@/auth';
 import { getAnonActorId } from '@/lib/actor';
+import { LanguageSwitcher } from './language-switcher';
 import { ThemeToggle } from './theme-toggle';
 
 export async function Header() {
-  const session = await auth();
+  const [t, session] = await Promise.all([getTranslations('header'), auth()]);
   const user = session?.user;
   const guestId = user ? null : await getAnonActorId();
 
@@ -21,17 +23,18 @@ export async function Header() {
         <nav className="ml-2 hidden items-center gap-1 sm:flex">
           <Button variant="ghost" size="sm" asChild>
             <Link href="/generate">
-              <Sparkles className="size-4" /> Generate
+              <Sparkles className="size-4" /> {t('generate')}
             </Link>
           </Button>
           <Button variant="ghost" size="sm" asChild>
             <Link href="/me/cookbook">
-              <BookMarked className="size-4" /> Cookbook
+              <BookMarked className="size-4" /> {t('cookbook')}
             </Link>
           </Button>
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          <LanguageSwitcher />
           <ThemeToggle />
           {user ? (
             <div className="flex items-center gap-2">
@@ -46,15 +49,15 @@ export async function Header() {
                 }}
               >
                 <Button variant="outline" size="sm" type="submit">
-                  Sign out
+                  {t('signOut')}
                 </Button>
               </form>
             </div>
           ) : (
             <div className="flex items-center gap-2">
               {guestId ? (
-                <Badge variant="secondary" title="Your recipes are saved on this device. Sign in to keep them.">
-                  Guest
+                <Badge variant="secondary" title={t('guestTooltip')}>
+                  {t('guest')}
                 </Badge>
               ) : null}
               <form
@@ -64,7 +67,7 @@ export async function Header() {
                 }}
               >
                 <Button size="sm" type="submit">
-                  {guestId ? 'Save & sign in' : 'Sign in with Google'}
+                  {guestId ? t('saveSignIn') : t('signIn')}
                 </Button>
               </form>
             </div>

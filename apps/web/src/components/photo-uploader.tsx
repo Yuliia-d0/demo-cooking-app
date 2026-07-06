@@ -2,10 +2,12 @@
 
 import { useRef, useState, useTransition } from 'react';
 import { ImagePlus } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { Button, Spinner, toast } from '@cookbook/ui';
 import { uploadPhoto } from '@/lib/actions';
 
 export function PhotoUploader({ recipeId }: { recipeId: string }) {
+  const t = useTranslations('publish');
   const inputRef = useRef<HTMLInputElement>(null);
   const [pending, startTransition] = useTransition();
   const [caption, setCaption] = useState('');
@@ -19,11 +21,11 @@ export function PhotoUploader({ recipeId }: { recipeId: string }) {
     startTransition(async () => {
       try {
         await uploadPhoto(recipeId, formData);
-        toast.success('Photo added');
+        toast.success(t('toastPhotoAdded'));
         setCaption('');
         if (inputRef.current) inputRef.current.value = '';
       } catch {
-        toast.error('Upload failed');
+        toast.error(t('errorUpload'));
       }
     });
   }
@@ -45,7 +47,7 @@ export function PhotoUploader({ recipeId }: { recipeId: string }) {
         type="button"
       >
         {pending ? <Spinner /> : <ImagePlus className="size-4" />}
-        Add a photo
+        {t('addPhoto')}
       </Button>
     </div>
   );

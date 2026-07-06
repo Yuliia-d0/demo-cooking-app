@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server';
 import { Badge } from '@cookbook/ui';
 
 const VARIANT = {
@@ -6,7 +7,12 @@ const VARIANT = {
   hard: 'destructive',
 } as const;
 
-export function DifficultyBadge({ difficulty }: { difficulty: 'easy' | 'medium' | 'hard' | null }) {
+export async function DifficultyBadge({
+  difficulty,
+}: {
+  difficulty: 'easy' | 'medium' | 'hard' | null;
+}) {
   if (!difficulty) return null;
-  return <Badge variant={VARIANT[difficulty]}>{difficulty}</Badge>;
+  const t = await getTranslations('difficulty');
+  return <Badge variant={VARIANT[difficulty]}>{t(difficulty)}</Badge>;
 }

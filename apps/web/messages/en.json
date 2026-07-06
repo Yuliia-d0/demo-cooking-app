@@ -1,0 +1,89 @@
+{
+  "app": {
+    "tagline": "AI recipes you can book & share"
+  },
+  "header": {
+    "generate": "Generate",
+    "cookbook": "Cookbook",
+    "signIn": "Sign in with Google",
+    "saveSignIn": "Save & sign in",
+    "signOut": "Sign out",
+    "guest": "Guest",
+    "guestTooltip": "Your recipes are saved on this device. Sign in to keep them."
+  },
+  "feed": {
+    "title": "Fresh from the kitchen",
+    "subtitle": "AI-generated recipes, booked and published by the community.",
+    "generateCta": "Generate a recipe",
+    "empty": "No published recipes yet. Generate one, book it, add a photo, and publish!"
+  },
+  "generate": {
+    "title": "Generate a recipe",
+    "subtitle": "Describe what you want to cook and let AI draft it. Book the ones you love.",
+    "promptLabel": "What do you feel like cooking?",
+    "promptPlaceholder": "A cozy one-pot autumn soup with squash and sage…",
+    "servings": "Servings",
+    "cuisine": "Cuisine",
+    "cuisinePlaceholder": "Italian",
+    "dietary": "Dietary (comma-separated)",
+    "dietaryPlaceholder": "vegetarian, gluten-free",
+    "submit": "Generate recipe",
+    "submitting": "Cooking up ideas…",
+    "ingredients": "Ingredients",
+    "steps": "Steps",
+    "book": "Book it to my cookbook",
+    "previewEmpty": "Your generated recipe will appear here.",
+    "errorGenerate": "Generation failed. Is an AI key configured?",
+    "errorBook": "Could not save. Please try again."
+  },
+  "recipe": {
+    "draft": "Draft",
+    "minShort": "{count} min",
+    "by": "by {name}",
+    "servings": "{count, plural, one {# serving} other {# servings}}",
+    "prep": "{count} min prep",
+    "cook": "{count} min cook",
+    "addPhotosPublish": "Add photos & publish",
+    "ingredients": "Ingredients",
+    "method": "Method",
+    "comments": "Comments ({count})",
+    "publishToComment": "Publish this recipe to open it up for comments."
+  },
+  "book": {
+    "book": "Book",
+    "toastBooked": "Booked to your cookbook",
+    "toastRemoved": "Removed from your cookbook",
+    "error": "Something went wrong. Please try again."
+  },
+  "comment": {
+    "placeholder": "Share a tip or a compliment…",
+    "post": "Post",
+    "empty": "No comments yet — be the first."
+  },
+  "cookbook": {
+    "title": "My cookbook",
+    "created": "Created ({count})",
+    "booked": "Booked ({count})",
+    "emptyCreated": "Nothing here yet. Generate a recipe and book it to start your collection.",
+    "emptyBooked": "You haven't booked any published recipes yet.",
+    "signInToSee": "Sign in to see your cookbook."
+  },
+  "publish": {
+    "title": "Publish “{title}”",
+    "subtitle": "Add at least one photo, then publish it to the community feed.",
+    "noPhotos": "No photos yet.",
+    "addPhoto": "Add a photo",
+    "publish": "Publish",
+    "toastPhotoAdded": "Photo added",
+    "errorUpload": "Upload failed",
+    "errorPublish": "Publish failed"
+  },
+  "difficulty": {
+    "easy": "easy",
+    "medium": "medium",
+    "hard": "hard"
+  },
+  "language": {
+    "label": "Language"
+  }
+}

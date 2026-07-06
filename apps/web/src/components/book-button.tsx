@@ -2,6 +2,7 @@
 
 import { useTransition } from 'react';
 import { Bookmark, BookmarkCheck } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { Button, toast } from '@cookbook/ui';
 import { toggleBookmark } from '@/lib/actions';
 
@@ -14,15 +15,16 @@ export function BookButton({
   bookmarked: boolean;
   count: number;
 }) {
+  const t = useTranslations('book');
   const [pending, startTransition] = useTransition();
 
   function onClick() {
     startTransition(async () => {
       try {
         await toggleBookmark(recipeId, !bookmarked);
-        toast.success(bookmarked ? 'Removed from your cookbook' : 'Booked to your cookbook');
+        toast.success(bookmarked ? t('toastRemoved') : t('toastBooked'));
       } catch {
-        toast.error('Please sign in to book recipes');
+        toast.error(t('error'));
       }
     });
   }
@@ -35,7 +37,7 @@ export function BookButton({
       disabled={pending}
     >
       {bookmarked ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}
-      {count > 0 ? count : 'Book'}
+      {count > 0 ? count : t('book')}
     </Button>
   );
 }

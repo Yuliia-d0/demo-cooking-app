@@ -1,5 +1,11 @@
 import type { GenerateInput } from './types';
 
+/** Human-readable language names for the locales the app supports. */
+const LANGUAGE_NAMES: Record<string, string> = {
+  en: 'English',
+  uk: 'Ukrainian',
+};
+
 export const SYSTEM_PROMPT = `You are a professional recipe developer. Given a request, invent ONE original,
 practical, and delicious recipe. Constraints:
 - Quantities must be realistic and self-consistent with the servings.
@@ -17,6 +23,12 @@ export function buildUserPrompt(input: GenerateInput): string {
   if (input.dietary?.length) lines.push(`Dietary requirements: ${input.dietary.join(', ')}`);
   if (input.excludeIngredients?.length) {
     lines.push(`Must NOT contain: ${input.excludeIngredients.join(', ')}`);
+  }
+  const lang = input.locale ? (LANGUAGE_NAMES[input.locale] ?? input.locale) : null;
+  if (lang && input.locale !== 'en') {
+    lines.push(
+      `Write ALL recipe text (title, description, tags, ingredient items, and steps) in ${lang}.`,
+    );
   }
   return lines.join('\n');
 }

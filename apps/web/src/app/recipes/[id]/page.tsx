@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Clock, PencilRuler, Users } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import { Badge, Button, Card, CardContent } from '@cookbook/ui';
 import { BookButton } from '@/components/book-button';
 import { CommentForm } from '@/components/comment-form';
@@ -12,7 +13,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function RecipePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const api = await serverApi();
+  const [t, api] = await Promise.all([getTranslations('recipe'), serverApi()]);
 
   const [{ data: recipe, error }, { data: comments }, userId] = await Promise.all([
     api.GET('/recipes/{recipeId}', { params: { path: { recipeId: id } } }),
@@ -29,7 +30,7 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
     <article className="space-y-8">
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          {isDraft ? <Badge variant="outline">Draft</Badge> : null}
+          {isDraft ? <Badge variant="outline">{t('draft')}</Badge> : null}
           {recipe.cuisine ? <Badge variant="accent">{recipe.cuisine}</Badge> : null}
           <DifficultyBadge difficulty={recipe.difficulty} />
           {recipe.tags.map((t) => (
@@ -43,17 +44,17 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
         <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
           {recipe.servings ? (
             <span className="flex items-center gap-1">
-              <Users className="size-4" /> {recipe.servings} servings
+              <Users className="size-4" /> {t('servings', { count: recipe.servings })}
             </span>
           ) : null}
           {recipe.prepTimeMin ? (
             <span className="flex items-center gap-1">
-              <PencilRuler className="size-4" /> {recipe.prepTimeMin} min prep
+              <PencilRuler className="size-4" /> {t('prep', { count: recipe.prepTimeMin })}
             </span>
           ) : null}
           {recipe.cookTimeMin ? (
             <span className="flex items-center gap-1">
-              <Clock className="size-4" /> {recipe.cookTimeMin} min cook
+              <Clock className="size-4" /> {t('cook', { count: recipe.cookTimeMin })}
             </span>
           ) : null}
           <div className="ml-auto flex items-center gap-2">
@@ -64,7 +65,7 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
             />
             {isOwner && isDraft ? (
               <Button asChild size="sm">
-                <Link href={`/recipes/${recipe.id}/publish`}>Add photos & publish</Link>
+                <Link href={`/recipes/${recipe.id}/publish`}>{t('addPhotosPublish')}</Link>
               </Button>
             ) : null}
           </div>
@@ -87,7 +88,7 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
 
       <div className="grid gap-8 md:grid-cols-[1fr_1.4fr]">
         <section>
-          <h2 className="mb-3 font-display text-xl font-semibold">Ingredients</h2>
+          <h2 className="mb-3 font-display text-xl font-semibold">{t('ingredients')}</h2>
           <ul className="space-y-1.5">
             {recipe.ingredients.map((ing, i) => (
               <li key={i} className="flex gap-2 text-sm">
@@ -100,7 +101,7 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
           </ul>
         </section>
         <section>
-          <h2 className="mb-3 font-display text-xl font-semibold">Method</h2>
+          <h2 className="mb-3 font-display text-xl font-semibold">{t('method')}</h2>
           <ol className="space-y-4">
             {recipe.steps.map((s) => (
               <li key={s.order} className="flex gap-3">
@@ -116,7 +117,7 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
 
       <section className="space-y-4">
         <h2 className="font-display text-xl font-semibold">
-          Comments ({recipe.commentCount})
+          {t('comments', { count: recipe.commentCount })}
         </h2>
         {recipe.status === 'published' ? (
           <Card>
@@ -126,9 +127,7 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
             </CardContent>
           </Card>
         ) : (
-          <p className="text-sm text-muted-foreground">
-            Publish this recipe to open it up for comments.
-          </p>
+          <p className="text-sm text-muted-foreground">{t('publishToComment')}</p>
         )}
       </section>
     </article>

@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@cookbook/ui';
 import { RecipeCard } from '@/components/recipe-card';
 import { currentUserId, serverApi } from '@/lib/api';
@@ -23,12 +24,16 @@ function Grid({ recipes, empty }: { recipes: RecipeDto[]; empty: string }) {
 }
 
 export default async function CookbookPage() {
-  const [api, userId] = await Promise.all([serverApi(), currentUserId()]);
+  const [t, api, userId] = await Promise.all([
+    getTranslations('cookbook'),
+    serverApi(),
+    currentUserId(),
+  ]);
 
   if (!userId) {
     return (
       <div className="rounded-lg border border-dashed border-border p-12 text-center text-muted-foreground">
-        Sign in to see your cookbook.
+        {t('signInToSee')}
       </div>
     );
   }
@@ -40,20 +45,21 @@ export default async function CookbookPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl font-semibold">My cookbook</h1>
+      <h1 className="font-display text-2xl font-semibold">{t('title')}</h1>
       <Tabs defaultValue="authored">
         <TabsList>
-          <TabsTrigger value="authored">Created ({authored?.length ?? 0})</TabsTrigger>
-          <TabsTrigger value="bookmarked">Booked ({bookmarked?.length ?? 0})</TabsTrigger>
+          <TabsTrigger value="authored">
+            {t('created', { count: authored?.length ?? 0 })}
+          </TabsTrigger>
+          <TabsTrigger value="bookmarked">
+            {t('booked', { count: bookmarked?.length ?? 0 })}
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="authored">
-          <Grid
-            recipes={authored ?? []}
-            empty="Nothing here yet. Generate a recipe and book it to start your collection."
-          />
+          <Grid recipes={authored ?? []} empty={t('emptyCreated')} />
         </TabsContent>
         <TabsContent value="bookmarked">
-          <Grid recipes={bookmarked ?? []} empty="You haven't booked any published recipes yet." />
+          <Grid recipes={bookmarked ?? []} empty={t('emptyBooked')} />
         </TabsContent>
       </Tabs>
     </div>

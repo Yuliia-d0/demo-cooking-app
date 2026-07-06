@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { Clock, MessageCircle, Utensils } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import { Badge, Card } from '@cookbook/ui';
 import type { RecipeDto } from '@/lib/types';
 import { DifficultyBadge } from './difficulty-badge';
 
-export function RecipeCard({ recipe }: { recipe: RecipeDto }) {
+export async function RecipeCard({ recipe }: { recipe: RecipeDto }) {
+  const t = await getTranslations('recipe');
   const cover = recipe.photos[0];
   const totalTime = (recipe.prepTimeMin ?? 0) + (recipe.cookTimeMin ?? 0);
 
@@ -35,14 +37,14 @@ export function RecipeCard({ recipe }: { recipe: RecipeDto }) {
           <div className="flex items-center gap-4 pt-1 text-xs text-muted-foreground">
             {totalTime > 0 ? (
               <span className="flex items-center gap-1">
-                <Clock className="size-3.5" /> {totalTime} min
+                <Clock className="size-3.5" /> {t('minShort', { count: totalTime })}
               </span>
             ) : null}
             <span className="flex items-center gap-1">
               <MessageCircle className="size-3.5" /> {recipe.commentCount}
             </span>
             {recipe.author?.name ? (
-              <span className="ml-auto truncate">by {recipe.author.name}</span>
+              <span className="ml-auto truncate">{t('by', { name: recipe.author.name })}</span>
             ) : null}
           </div>
         </div>

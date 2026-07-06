@@ -20,6 +20,7 @@ export interface GenerateInput {
   cuisine?: string;
   dietary?: string[]; // e.g. ["vegetarian", "gluten-free"]
   excludeIngredients?: string[];
+  locale?: string; // BCP-47; the recipe text is written in this language
 }
 
 /** Provider-agnostic recipe generator. Implementations live alongside this file. */

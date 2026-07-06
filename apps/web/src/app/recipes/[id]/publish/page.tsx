@@ -1,4 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 import { PhotoUploader } from '@/components/photo-uploader';
 import { PublishButton } from '@/components/publish-button';
 import { currentUserId, serverApi } from '@/lib/api';
@@ -7,7 +8,11 @@ export const dynamic = 'force-dynamic';
 
 export default async function PublishPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [api, userId] = await Promise.all([serverApi(), currentUserId()]);
+  const [t, api, userId] = await Promise.all([
+    getTranslations('publish'),
+    serverApi(),
+    currentUserId(),
+  ]);
   if (!userId) redirect('/');
 
   const { data: recipe, error } = await api.GET('/recipes/{recipeId}', {
@@ -19,10 +24,10 @@ export default async function PublishPage({ params }: { params: Promise<{ id: st
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-semibold">Publish “{recipe.title}”</h1>
-        <p className="text-sm text-muted-foreground">
-          Add at least one photo, then publish it to the community feed.
-        </p>
+        <h1 className="font-display text-2xl font-semibold">
+          {t('title', { title: recipe.title })}
+        </h1>
+        <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
       </div>
 
       {recipe.photos.length > 0 ? (
@@ -39,7 +44,7 @@ export default async function PublishPage({ params }: { params: Promise<{ id: st
         </div>
       ) : (
         <div className="rounded-lg border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
-          No photos yet.
+          {t('noPhotos')}
         </div>
       )}
 

@@ -16,6 +16,7 @@ export class GenerationController extends Controller {
       cuisine: body.cuisine,
       dietary: body.dietary,
       excludeIngredients: body.excludeIngredients,
+      locale: body.locale,
     });
     return {
       ...draft,

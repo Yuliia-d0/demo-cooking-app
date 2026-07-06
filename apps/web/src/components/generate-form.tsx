@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { BookmarkPlus, Sparkles } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   Badge,
   Button,
@@ -19,6 +20,8 @@ import { bookRecipe, generateRecipe } from '@/lib/actions';
 import type { RecipeDraftDto } from '@/lib/types';
 
 export function GenerateForm() {
+  const t = useTranslations('generate');
+  const locale = useLocale();
   const [draft, setDraft] = useState<RecipeDraftDto | null>(null);
   const [generating, startGenerate] = useTransition();
   const [booking, startBook] = useTransition();
@@ -33,9 +36,9 @@ export function GenerateForm() {
 
     startGenerate(async () => {
       try {
-        setDraft(await generateRecipe({ prompt, servings, cuisine, dietary }));
+        setDraft(await generateRecipe({ prompt, servings, cuisine, dietary, locale }));
       } catch {
-        toast.error('Generation failed. Are you signed in and is an AI key configured?');
+        toast.error(t('errorGenerate'));
       }
     });
   }
@@ -46,7 +49,7 @@ export function GenerateForm() {
       try {
         await bookRecipe(draft);
       } catch {
-        toast.error('Could not save. Please sign in first.');
+        toast.error(t('errorBook'));
       }
     });
   }
@@ -55,32 +58,26 @@ export function GenerateForm() {
     <div className="grid gap-8 md:grid-cols-2">
       <form action={onSubmit} className="space-y-4">
         <div className="space-y-1.5">
-          <Label htmlFor="prompt">What do you feel like cooking?</Label>
-          <Textarea
-            id="prompt"
-            name="prompt"
-            rows={3}
-            placeholder="A cozy one-pot autumn soup with squash and sage…"
-            required
-          />
+          <Label htmlFor="prompt">{t('promptLabel')}</Label>
+          <Textarea id="prompt" name="prompt" rows={3} placeholder={t('promptPlaceholder')} required />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
-            <Label htmlFor="servings">Servings</Label>
+            <Label htmlFor="servings">{t('servings')}</Label>
             <Input id="servings" name="servings" type="number" min={1} placeholder="4" />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="cuisine">Cuisine</Label>
-            <Input id="cuisine" name="cuisine" placeholder="Italian" />
+            <Label htmlFor="cuisine">{t('cuisine')}</Label>
+            <Input id="cuisine" name="cuisine" placeholder={t('cuisinePlaceholder')} />
           </div>
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="dietary">Dietary (comma-separated)</Label>
-          <Input id="dietary" name="dietary" placeholder="vegetarian, gluten-free" />
+          <Label htmlFor="dietary">{t('dietary')}</Label>
+          <Input id="dietary" name="dietary" placeholder={t('dietaryPlaceholder')} />
         </div>
         <Button type="submit" disabled={generating} className="w-full">
           {generating ? <Spinner /> : <Sparkles className="size-4" />}
-          {generating ? 'Cooking up ideas…' : 'Generate recipe'}
+          {generating ? t('submitting') : t('submit')}
         </Button>
       </form>
 
@@ -90,9 +87,9 @@ export function GenerateForm() {
             <CardHeader>
               <div className="flex flex-wrap gap-2">
                 {draft.cuisine ? <Badge variant="accent">{draft.cuisine}</Badge> : null}
-                {draft.tags.map((t) => (
-                  <Badge key={t} variant="secondary">
-                    {t}
+                {draft.tags.map((tag) => (
+                  <Badge key={tag} variant="secondary">
+                    {tag}
                   </Badge>
                 ))}
               </div>
@@ -101,7 +98,7 @@ export function GenerateForm() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <h4 className="mb-1 font-medium">Ingredients</h4>
+                <h4 className="mb-1 font-medium">{t('ingredients')}</h4>
                 <ul className="list-inside list-disc text-sm text-muted-foreground">
                   {draft.ingredients.map((ing, i) => (
                     <li key={i}>
@@ -111,7 +108,7 @@ export function GenerateForm() {
                 </ul>
               </div>
               <div>
-                <h4 className="mb-1 font-medium">Steps</h4>
+                <h4 className="mb-1 font-medium">{t('steps')}</h4>
                 <ol className="list-inside list-decimal space-y-1 text-sm text-muted-foreground">
                   {draft.steps.map((s) => (
                     <li key={s.order}>{s.text}</li>
@@ -120,13 +117,13 @@ export function GenerateForm() {
               </div>
               <Button onClick={onBook} disabled={booking} className="w-full">
                 {booking ? <Spinner /> : <BookmarkPlus className="size-4" />}
-                Book it to my cookbook
+                {t('book')}
               </Button>
             </CardContent>
           </Card>
         ) : (
           <div className="flex h-full min-h-64 items-center justify-center rounded-lg border border-dashed border-border text-center text-sm text-muted-foreground">
-            Your generated recipe will appear here.
+            {t('previewEmpty')}
           </div>
         )}
       </div>
