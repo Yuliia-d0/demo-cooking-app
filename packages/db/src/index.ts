@@ -4,4 +4,20 @@ export * from './client';
 export { createId } from './id';
 
 // Re-export commonly used drizzle-orm helpers so consumers have one import site.
-export { and, asc, count, desc, eq, gt, inArray, isNull, lt, or, sql } from 'drizzle-orm';
+export {
+  and,
+  arrayOverlaps,
+  asc,
+  count,
+  desc,
+  eq,
+  gte,
+  gt,
+  ilike,
+  inArray,
+  isNull,
+  lt,
+  lte,
+  or,
+  sql,
+} from 'drizzle-orm';

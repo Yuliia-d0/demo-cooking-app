@@ -1,42 +1,5 @@
-import Link from 'next/link';
-import { Sparkles } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
-import { Button } from '@cookbook/ui';
-import { RecipeCard } from '@/components/recipe-card';
-import { serverApi } from '@/lib/api';
+import { redirect } from 'next/navigation';
 
-export const dynamic = 'force-dynamic';
-
-export default async function FeedPage() {
-  const [t, api] = await Promise.all([getTranslations('feed'), serverApi()]);
-  const { data } = await api.GET('/recipes', {});
-  const recipes = data?.items ?? [];
-
-  return (
-    <div className="space-y-6">
-      <section className="flex flex-col items-start gap-3 rounded-lg border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="font-display text-2xl font-semibold">{t('title')}</h1>
-          <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
-        </div>
-        <Button asChild>
-          <Link href="/generate">
-            <Sparkles className="size-4" /> {t('generateCta')}
-          </Link>
-        </Button>
-      </section>
-
-      {recipes.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-border p-12 text-center text-muted-foreground">
-          {t('empty')}
-        </div>
-      ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {recipes.map((r) => (
-            <RecipeCard key={r.id} recipe={r} />
-          ))}
-        </div>
-      )}
-    </div>
-  );
+export default function RootPage() {
+  redirect('/app/recipes');
 }

@@ -37,15 +37,9 @@ services:
     environment:
       API_PORT: 4000
       DATABASE_URL: postgresql://cookbook:cookbook@postgres:5432/cookbook
-      AUTH_SECRET: ${AUTH_SECRET:-change-me-shared-secret-32-bytes-minimum}
-      AI_PROVIDER: ${AI_PROVIDER:-claude}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
       UPLOAD_DIR: /uploads
       API_URL: http://localhost:4000
-      AUTH_URL: http://localhost:3000
+      WEB_ORIGIN: http://localhost:3000
     ports:
       - '4000:4000'
     volumes:
@@ -65,11 +59,6 @@ services:
       API_URL: http://api:4000
       # …while the browser reaches it via the published port.
       NEXT_PUBLIC_API_URL: http://localhost:4000
-      DATABASE_URL: postgresql://cookbook:cookbook@postgres:5432/cookbook
-      AUTH_SECRET: ${AUTH_SECRET:-change-me-shared-secret-32-bytes-minimum}
-      AUTH_URL: http://localhost:3000
-      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
-      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
     ports:
       - '3000:3000'
     depends_on:
